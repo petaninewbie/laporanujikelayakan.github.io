@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Interaktif: Uji Kelayakan Produk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: Menggunakan pendekatan dasbor satu halaman (SPA) untuk mengubah laporan statis menjadi pengalaman interaktif. Strukturnya dibagi menjadi beberapa bagian tematik: 1. Ringkasan Utama (hasil akhir dan metrik kunci), 2. Profil Produk (pengenalan visual), 3. Hasil Survei Interaktif (visualisasi data dengan filter), 4. Suara Konsumen (umpan balik kualitatif), dan 5. Kesimpulan. Struktur ini dipilih untuk memfasilitasi alur pengguna yang logis, dari gambaran umum tingkat tinggi ke analisis data yang mendalam, sehingga meningkatkan pemahaman dan keterlibatan pengguna terhadap isi laporan. -->
+    <!-- Visualization & Content Choices: 1. Ringkasan Utama: Menggunakan kartu statistik (HTML/CSS) untuk menyoroti kesimpulan utama (Goal: Inform). 2. Profil Produk: Daftar keunggulan dengan ikon (HTML/CSS) untuk presentasi yang menarik (Goal: Inform). 3. Hasil Survei: Diagram batang horizontal interaktif (Chart.js Canvas) dengan tombol filter untuk membandingkan parameter (Goal: Compare/Analyze). Pengguna dapat memfilter data berdasarkan kategori, yang memberikan kontrol dan fokus. 4. Suara Konsumen: Kartu kutipan (HTML/CSS) untuk menyajikan data kualitatif secara terstruktur (Goal: Inform). 5. Kesimpulan: Blok teks yang jelas untuk merangkum temuan (Goal: Inform). Pilihan ini secara efektif menerjemahkan setiap bagian laporan menjadi komponen visual atau interaktif yang sesuai tujuannya. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9F7F3;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+        .nav-button.active {
+            background-color: #4A5568;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        .stat-card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            border: 1px solid #E2E8F0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Analisis Interaktif Uji Kelayakan Produk</h1>
+            <p class="text-gray-600 mt-1">Tas Daur Ulang Inovatif</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 md:py-12">
+        
+        <section id="ringkasan" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Ringkasan Utama</h2>
+            <p class="text-gray-600 mb-6 max-w-3xl">Bagian ini menyajikan gambaran umum dari hasil uji kelayakan produk, menyoroti kesimpulan akhir dan metrik performa paling penting berdasarkan data survei dan umpan balik konsumen.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="stat-card text-center">
+                    <p class="text-sm font-medium text-gray-500 uppercase">Status Kelayakan</p>
+                    <p class="text-4xl font-bold text-emerald-600 mt-2">Layak</p>
+                    <p class="text-xs text-gray-500 mt-2">Dengan beberapa perbaikan</p>
+                </div>
+                <div class="stat-card text-center">
+                    <p class="text-sm font-medium text-gray-500 uppercase">Aspek Paling Unggul</p>
+                    <p class="text-4xl font-bold text-blue-600 mt-2">Tampilan</p>
+                    <p class="text-xs text-gray-500 mt-2">90% Responden Memberi Nilai Positif</p>
+                </div>
+                <div class="stat-card text-center">
+                    <p class="text-sm font-medium text-gray-500 uppercase">Area Perbaikan Utama</p>
+                    <p class="text-4xl font-bold text-amber-600 mt-2">Kualitas & Harga</p>
+                    <p class="text-xs text-gray-500 mt-2">Perlu peningkatan jahitan & penyesuaian harga</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="profil" class="mb-12 bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Profil Produk</h2>
+            <p class="text-gray-600 mb-6 max-w-3xl">Produk "Tas Daur Ulang Inovatif" adalah tas serbaguna yang terbuat dari bahan botol plastik bekas yang telah diolah. Tas ini memiliki desain modern dengan banyak saku, ideal untuk kegiatan sehari-hari.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                    <span class="text-3xl">🌍</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-700">Ramah Lingkungan</h3>
+                        <p class="text-sm text-gray-600">Dibuat dari bahan daur ulang.</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                    <span class="text-3xl">🔄</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-700">Multifungsi</h3>
+                        <p class="text-sm text-gray-600">Tas belanja, kuliah, atau santai.</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                    <span class="text-3xl">🎨</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-700">Desain Menarik</h3>
+                        <p class="text-sm text-gray-600">Modern dengan banyak warna.</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                    <span class="text-3xl">💰</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-700">Harga Terjangkau</h3>
+                        <p class="text-sm text-gray-600">Lebih kompetitif dari produk sejenis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hasil" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Hasil Survei Interaktif</h2>
+             <p class="text-gray-600 mb-6 max-w-3xl">Visualisasi data dari survei yang dilakukan terhadap 20 responden. Gunakan tombol di bawah untuk memfilter data berdasarkan parameter yang diuji dan lihat analisis spesifik untuk setiap kategori.</p>
+            <div class="text-center mb-6">
+                <button data-filter="semua" class="nav-button active px-4 py-2 text-sm font-medium rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300">Semua</button>
+                <button data-filter="fungsi" class="nav-button px-4 py-2 text-sm font-medium rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300">Fungsi</button>
+                <button data-filter="kualitas" class="nav-button px-4 py-2 text-sm font-medium rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300">Kualitas</button>
+                <button data-filter="tampilan" class="nav-button px-4 py-2 text-sm font-medium rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300">Tampilan</button>
+                <button data-filter="harga" class="nav-button px-4 py-2 text-sm font-medium rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300">Harga</button>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2">
+                        <div class="chart-container">
+                            <canvas id="surveyChart"></canvas>
+                        </div>
+                    </div>
+                    <div id="analysis-text-container" class="flex items-center">
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800 mb-2">Analisis Hasil</h3>
+                            <p id="analysis-text" class="text-gray-600 text-sm">Arahkan kursor ke diagram atau pilih filter untuk melihat analisis mendalam. Secara keseluruhan, produk diterima dengan sangat baik oleh responden di semua parameter yang diuji.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback" class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Suara Konsumen</h2>
+             <p class="text-gray-600 mb-6 max-w-3xl">Berikut adalah beberapa kutipan umpan balik langsung dari responden selama sesi wawancara. Umpan balik ini memberikan wawasan kualitatif yang berharga mengenai persepsi mereka terhadap produk.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="font-bold text-lg text-emerald-600 mb-3">Pujian</h3>
+                    <div class="space-y-4">
+                        <blockquote class="border-l-4 border-emerald-200 pl-4">
+                            <p class="text-gray-700 italic">"Desainnya bagus dan unik, tidak terlihat seperti produk daur ulang."</p>
+                        </blockquote>
+                    </div>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="font-bold text-lg text-amber-600 mb-3">Saran Perbaikan</h3>
+                    <div class="space-y-4">
+                        <blockquote class="border-l-4 border-amber-200 pl-4">
+                            <p class="text-gray-700 italic">"Jahitannya terasa kurang kuat, mungkin bisa diperbaiki."</p>
+                        </blockquote>
+                        <blockquote class="border-l-4 border-amber-200 pl-4">
+                            <p class="text-gray-700 italic">"Harganya sedikit mahal untuk pelajar, tapi sebanding dengan kualitas."</p>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kesimpulan" class="bg-gray-800 text-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold mb-4">Kesimpulan & Langkah Berikutnya</h2>
+            <p class="mb-4 max-w-3xl">Secara keseluruhan, hasil uji kelayakan menunjukkan bahwa produk "Tas Daur Ulang Inovatif" memiliki potensi besar dan **layak** untuk diproduksi serta dipasarkan. Produk ini unggul dalam aspek fungsionalitas dan tampilan, yang menjadi daya tarik utama bagi konsumen.</p>
+            <p class="max-w-3xl">Langkah berikutnya adalah fokus pada perbaikan kualitas jahitan untuk meningkatkan durabilitas dan melakukan analisis ulang strategi harga agar lebih kompetitif, terutama untuk segmen pelajar. Dengan perbaikan ini, produk memiliki peluang yang sangat baik untuk sukses di pasar.</p>
+        </section>
+
+    </main>
+    
+    <footer class="bg-white mt-12 border-t">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 Tim Produk Kreatif. Laporan Uji Kelayakan Produk.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const surveyData = {
+                all: {
+                    labels: ['Fungsi', 'Kualitas', 'Tampilan', 'Harga'],
+                    datasets: [
+                        {
+                            label: 'Sangat Baik',
+                            data: [15, 12, 18, 10],
+                            backgroundColor: 'rgba(34, 197, 94, 0.7)',
+                            borderColor: 'rgba(34, 197, 94, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Baik',
+                            data: [5, 8, 2, 10],
+                            backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                            borderColor: 'rgba(59, 130, 246, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                fungsi: { labels: ['Fungsi'], datasets: [{ label: 'Sangat Baik', data: [15], backgroundColor: 'rgba(34, 197, 94, 0.7)' }, { label: 'Baik', data: [5], backgroundColor: 'rgba(59, 130, 246, 0.6)' }] },
+                kualitas: { labels: ['Kualitas'], datasets: [{ label: 'Sangat Baik', data: [12], backgroundColor: 'rgba(34, 197, 94, 0.7)' }, { label: 'Baik', data: [8], backgroundColor: 'rgba(59, 130, 246, 0.6)' }] },
+                tampilan: { labels: ['Tampilan'], datasets: [{ label: 'Sangat Baik', data: [18], backgroundColor: 'rgba(34, 197, 94, 0.7)' }, { label: 'Baik', data: [2], backgroundColor: 'rgba(59, 130, 246, 0.6)' }] },
+                harga: { labels: ['Harga'], datasets: [{ label: 'Sangat Baik', data: [10], backgroundColor: 'rgba(34, 197, 94, 0.7)' }, { label: 'Baik', data: [10], backgroundColor: 'rgba(59, 130, 246, 0.6)' }] },
+            };
+
+            const analysisTexts = {
+                semua: "Arahkan kursor ke diagram atau pilih filter untuk melihat analisis mendalam. Secara keseluruhan, produk diterima dengan sangat baik oleh responden di semua parameter yang diuji.",
+                fungsi: "Berdasarkan survei, 75% responden menyatakan produk berfungsi sangat baik dan 25% menyatakan baik. Ini menunjukkan produk kami sangat fungsional dan memenuhi ekspektasi pengguna.",
+                kualitas: "60% responden menilai kualitas produk sangat baik dan 40% menilai baik. Ada beberapa masukan berharga terkait ketahanan jahitan yang perlu menjadi fokus perbaikan.",
+                tampilan: "Sebanyak 90% responden menyukai desain produk kami, terutama karena pilihan warnanya yang beragam dan model yang modern. Ini adalah kekuatan utama produk.",
+                harga: "Responden terbagi rata: 50% menganggap harga sangat wajar dan 50% menganggapnya wajar. Ini menunjukkan harga berada di ambang batas penerimaan, perlu pertimbangan untuk penyesuaian bagi segmen pelajar."
+            };
+
+            const ctx = document.getElementById('surveyChart').getContext('2d');
+            const surveyChart = new Chart(ctx, {
+                type: 'bar',
+                data: surveyData.all,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                            beginAtZero: true,
+                            max: 20,
+                            title: { display: true, text: 'Jumlah Responden' }
+                        },
+                        y: {
+                            stacked: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        label += `${context.parsed.x} responden`;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const filterButtons = document.querySelectorAll('.nav-button');
+            const analysisTextElement = document.getElementById('analysis-text');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.dataset.filter;
+                    
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    if (filter === 'semua') {
+                        surveyChart.data = surveyData.all;
+                        surveyChart.options.indexAxis = 'y';
+                    } else {
+                        surveyChart.data = surveyData[filter];
+                        surveyChart.options.indexAxis = 'x';
+                    }
+                    analysisTextElement.textContent = analysisTexts[filter];
+                    surveyChart.update();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
